@@ -5,7 +5,7 @@ import numpy as np
 import numpy.random as random
 import torch
 import torch.nn as nn
-from hessian import Fast_Hessian, Save_Hessian
+from src import PrEF
 from torch.distributions.exponential import Exponential
 from torch.distributions.normal import Normal
 from data_processor import change_loader2

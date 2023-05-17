@@ -1,4 +1,7 @@
-class Kernel_Machine_Last_Dump():
+import numpy as np
+import torch
+
+class PrEF_Dump():
     def __init__(self, model, data, save_path, save_name, layer_idx=-1):
         model.eval()
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -26,7 +29,7 @@ class Kernel_Machine_Last_Dump():
         self.ys = np.concatenate(self.ys, axis=0)
         np.save(f"{save_path}/{save_name}_y", self.ys)
 
-class Kernel_Machine_Intermediate():
+class PrEF():
     def __init__(self, model, data, layer_idx=-1):
         model.eval()
         self.model = model
