@@ -1,0 +1,43 @@
+#This is the template for yaml files with MSEloss.
+network:
+  ResNet18:
+    num_classes: 100
+
+optimizer:
+  SGD:
+    lr: 0.2
+    momentum: 0.9
+    weight_decay: 0.001
+
+train_dataset:
+  datatype: 'Cifar100'
+  data_cnt: -1
+  batch_size: 128
+  train: True
+  augment: True
+  shuffle: True
+  flatten: False
+  mse: True
+  mse_multi: 10
+
+test_dataset:
+  datatype: 'Cifar100'
+  data_cnt: -1
+  batch_size: 100
+  train: False
+  shuffle: False
+  flatten: False
+  mse: True
+  mse_multi: 10
+
+train_loop:
+  epochs: 600
+  criterion:
+    MSELoss: {reduction: mean}
+  m:
+    Identity: {}
+  scheduler:
+    StepLR:
+      step_size: 60
+      gamma: 0.2
+

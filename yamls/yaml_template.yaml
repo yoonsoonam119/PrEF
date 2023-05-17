@@ -1,54 +1,54 @@
 #This is the template for yaml files
 network:
-    # Write the name of your model. Make sure you defined it in models/__init__.py
-    # Any arguments regarding the model can be given. If none, just use {}.
-    # e.g. ResNet18: {}
-    ResNet18:
-        classes: 10
+  # Write the name of your model. Make sure you defined it in models/__init__.py
+  # Any arguments regarding the model can be given. If none, just use {}.
+  # e.g. ResNet18: {}
+  ResNet18:
+     classes: 10
 
 optimizer:
-    # Write down the name of Optimizer from the torch.optim
-    # If you want to implement your own, make sure you make it and import it within opts/__init__.py
-    SGD:
-        # Your optimizor variables
-        # All model.parameters() will be used. No plans for more param_groups support
-        lr: 0.05
-        momentum: 0.9
-        weight_decay: 0.001
+  # Write down the name of Optimizer from the torch.optim
+  # If you want to implement your own, make sure you make it and import it within opts/__init__.py
+  SGD:
+    # Your optimizor variables
+    # All model.parameters() will be used. No plans for more param_groups support
+    lr: 0.05
+    momentum: 0.9
+    weight_decay: 0.001
 
 train_dataset:
-    # Arguments of the training set, Use Cifar10, Cifar100, MNIST, MNIST_expanded (3-filter version) for the name.
-    # Specify the datapath, otherwise will be downloaded automatically.
-    # data_cnt: -1 means all the data (does not support other negative numbers)
-    # to use MSE with vector output, use mse option.
-    # to multiply the MSE by constant, use mse_mul option.
-    datatype: 'Cifar10'
-    data_cnt: -1
-    batch_size: 128
-    train: True
-    augment: True
-    shuffle: True
-    flatten: False
+  # Arguments of the training set, Use Cifar10, Cifar100, MNIST, MNIST_expanded (3-filter version) for the name.
+  # Specify the datapath, otherwise will be downloaded automatically.
+  # data_cnt: -1 means all the data (does not support other negative numbers)
+  # to use MSE with vector output, use mse option.
+  # to multiply the MSE by constant, use mse_mul option.
+  datatype: 'Cifar10'
+  data_cnt: -1
+  batch_size: 128
+  train: True
+  augment: True
+  shuffle: True
+  flatten: False
 
 test_dataset:
-    datatype: 'Cifar10'
-    data_cnt: -1
-    batch_size: 100
-    train: False
-    shuffle: False
-    flatten: False
+  datatype: 'Cifar10'
+  data_cnt: -1
+  batch_size: 100
+  train: False
+  shuffle: False
+  flatten: False
 
 train_loop:
-    #Arguments for train loop
-    #m is the logit function, use Indentity for MSEloss
-    #you can use schedulers with scheduler. Or simply erase the whole section regarding scheduler.
-    epochs: 200
-    criterion:
-        NLLLoss: {}
-    m:
-        LogSoftmax:
-            dim: 1
-    scheduler:
-        StepLR:
-            step_size: 60
-            gamma: 0.2
+  #Arguments for train loop
+  #m is the logit function, use Indentity for MSEloss
+  #you can use schedulers with scheduler. Or simply erase the whole section regarding scheduler.
+  epochs: 200
+  criterion:
+    NLLLoss: {}
+  m:
+    LogSoftmax:
+      dim: 1
+  scheduler:
+    StepLR:
+      step_size: 60
+      gamma: 0.2
