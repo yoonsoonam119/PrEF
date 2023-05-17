@@ -1,7 +1,8 @@
 📋 A template README.md for code accompanying a Machine Learning paper
 
-My Paper Title
-This repository is the official implementation of My Paper Title.
+PrEF: Defining and Visualising Feature Learning in Deep Neural Networks by Diagonalizing the Forward Feature Map
+This repository is the official implementation of PrEF: Defining and Visualising Feature Learning in Deep Neural Networks by Diagonalizing the Forward Feature Map.
+The repository need many more pulls and clean ups before it can be used.
 
 📋 Optional: include a graphic explaining your approach/main result, bibtex entry, link to demos, blog posts and tutorials
 
