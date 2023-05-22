@@ -132,129 +132,38 @@ def test(model, test_loader, criterion, m, test_stat):
 
     return test_stat.get()
 
-def train_loop(model, train_loader, test_loader, optimizer, epochs, criterion = nn.NLLLoss(), m=nn.LogSoftmax(dim=1), thres=0, lr_decay=1,
-               return_epochs=False, rescale=None, report=False, grad=False, saver=None, scheduler=None, save_epochs=[], fix_last=False,
-               max_epoch=100000):
+def train_loop(model, train_loader, test_loader, optimizer, epochs, criterion = nn.NLLLoss(), m=nn.LogSoftmax(dim=1),
+               saver=None, scheduler=None, save_epochs=[]):
     report_arr = []
     if scheduler is not None:
         scheduler = scheduler(optimizer)
 
-    print(scheduler)
-    if epochs == 0:
-        train_stat = Stat('Train', epoch=0, criterion=criterion)
-        loss_tr, acc_tr = test(model, train_loader, criterion, m, train_stat)
-        train_stat.print_()
-        test_stat = Stat('Test', epoch=0, criterion=criterion)
-        loss_te, acc_te = test(model, test_loader, criterion, m, test_stat)
-        test_stat.print_()
-        if saver is not None and 0 in save_epochs:
+    acc_tr = 0
+    acc_te = 0
+    loss_te = None
+    loss_tr = None
+    for cur_epoch in range(epochs):
+        if saver is not None and cur_epoch in save_epochs:
             train_info = {'run_idx': 0, 'epochs': 0, 'tr_acc': acc_tr, 'te_acc': acc_te, 'tr_loss': loss_tr,
                           'te_loss': loss_te}
             device = next(model.parameters()).device
             model = model.to('cpu')
-            saver.save(model, device, train_info, the_base=False, name='init')
-            print(f'init saved!')
-        return acc_tr, acc_te, loss_tr, loss_te
+            saver.save(model, device, train_info, the_base=False, name=f'epoch_{cur_epoch}')
+            print(f'{cur_epoch} saved!')
+            model = model.to(device)
+        train_stat = Stat('Train', epoch=cur_epoch, criterion=criterion)
+        loss_tr, acc_tr = train(model, train_loader, optimizer, criterion, m, train_stat)
+        train_stat.print_()
 
-    elif epochs < 0:
-        cur_epoch = 0
-        acc_tr = 0
-        acc_te = 0
-        loss_te = 1000000000
-        loss_tr = 1000000000
-        while threshold(thres, acc_tr, loss_tr) and cur_epoch < max_epoch:
-            if saver is not None and cur_epoch in save_epochs:
-                train_info = {'run_idx': 0, 'epochs': 0, 'tr_acc': acc_tr, 'te_acc': acc_te, 'tr_loss': loss_tr,
-                              'te_loss': loss_te}
-                device = next(model.parameters()).device
-                model = model.to('cpu')
-                saver.save(model, device, train_info, the_base=False, name=f'epoch_{cur_epoch}')
-                print(f'{cur_epoch} saved!')
-                model = model.to(device)
-            cur_epoch +=1
+        test_stat = Stat('Test', epoch=cur_epoch, criterion=criterion)
+        loss_te, acc_te = test(model, test_loader, criterion, m, test_stat)
+        test_stat.print_()
 
-            train_stat = Stat('Train', epoch=cur_epoch, criterion=criterion)
-            grad_stat = GradStat('Grad', epoch=cur_epoch) if grad else None
-            loss_tr, acc_tr = train(model, train_loader, optimizer, criterion, m, train_stat, grad_stat, rescale, fix_last)
-            train_stat.print_()
+        report_arr.append([acc_tr, acc_te, loss_tr, loss_te])
+        if scheduler is not None:
+            scheduler.step()
 
-            test_stat = Stat('Test', epoch=cur_epoch, criterion=criterion)
-            loss_te, acc_te = test(model, test_loader, criterion, m, test_stat)
-            test_stat.print_()
-
-            optimizer.param_groups[0]['lr'] *= lr_decay
-            report_arr.append([acc_tr, acc_te, loss_tr, loss_te])
-            if scheduler is not None:
-                scheduler.step()
-
-        for _ in range(-epochs):
-            if saver is not None and cur_epoch in save_epochs:
-                train_info = {'run_idx': 0, 'epochs': 0, 'tr_acc': acc_tr, 'te_acc': acc_te, 'tr_loss': loss_tr,
-                              'te_loss': loss_te}
-                device = next(model.parameters()).device
-                model = model.to('cpu')
-                saver.save(model, device, train_info, the_base=False, name=f'epoch_{cur_epoch}')
-                print(f'{cur_epoch} saved!')
-                model = model.to(device)
-            cur_epoch +=1
-
-            train_stat = Stat('Train', epoch=cur_epoch, criterion=criterion)
-            grad_stat = GradStat('Grad', epoch=cur_epoch) if grad else None
-            loss_tr, acc_tr = train(model, train_loader, optimizer, criterion, m, train_stat, grad_stat, rescale, fix_last)
-            train_stat.print_()
-
-            test_stat = Stat('Test', epoch=cur_epoch, criterion=criterion)
-            loss_te, acc_te = test(model, test_loader, criterion, m, test_stat)
-            test_stat.print_()
-
-            optimizer.param_groups[0]['lr'] *= lr_decay
-            report_arr.append([acc_tr, acc_te, loss_tr, loss_te])
-            if scheduler is not None:
-                scheduler.step()
-        if return_epochs:
-            return acc_tr, acc_te, loss_tr, loss_te, cur_epoch
-        elif report:
-            return report_arr
-
-        return acc_tr, acc_te, loss_tr, loss_te
-
-    else:
-        acc_tr = 0
-        acc_te = 0
-        loss_te = 1000000000
-        loss_tr = 1000000000
-        for cur_epoch in range(epochs):
-            if saver is not None and cur_epoch in save_epochs:
-                train_info = {'run_idx': 0, 'epochs': 0, 'tr_acc': acc_tr, 'te_acc': acc_te, 'tr_loss': loss_tr,
-                              'te_loss': loss_te}
-                device = next(model.parameters()).device
-                model = model.to('cpu')
-                saver.save(model, device, train_info, the_base=False, name=f'epoch_{cur_epoch}')
-                print(f'{cur_epoch} saved!')
-                model = model.to(device)
-            train_stat = Stat('Train', epoch=cur_epoch, criterion=criterion)
-            grad_stat = GradStat('Grad', epoch=cur_epoch) if grad else None
-            loss_tr, acc_tr = train(model, train_loader, optimizer, criterion, m, train_stat, grad_stat, rescale, fix_last=fix_last)
-            train_stat.print_()
-            if grad_stat is not None:
-                grad_stat.print_()
-
-            test_stat = Stat('Test', epoch=cur_epoch, criterion=criterion)
-            loss_te, acc_te = test(model, test_loader, criterion, m, test_stat)
-            test_stat.print_()
-
-            optimizer.param_groups[0]['lr'] *= lr_decay
-            if grad_stat is not None:
-                report_arr.append([acc_tr, acc_te, loss_tr, loss_te, *grad_stat.get()])
-            else:
-                report_arr.append([acc_tr, acc_te, loss_tr, loss_te])
-            if scheduler is not None:
-                scheduler.step()
-
-    if report:
-        return report_arr
-    else:
-        return acc_tr, acc_te, loss_tr, loss_te
+    return report_arr
 
 def init_batch_norm(model, train_loader, cnt=1):
     acc_tr = 0

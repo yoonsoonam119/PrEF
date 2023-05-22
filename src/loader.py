@@ -20,9 +20,9 @@ class custom_subset(Dataset):
     def __len__(self):
         return len(self.targets)
 
-def get_loader(datatype, data_cnt, batch_size, datapath, train=True, shuffle=False,
+def get_loader(datatype, data_cnt, batch_size, datapath='dataset', train=True, shuffle=False,
                binarize_labels=None,
-               rand_ratio=0, rand_cnt=0, augment_prob=0, download=False, flatten=False, fix=False, y_format=None,
+               rand_ratio=0, rand_cnt=0, augment_prob=0, download=True, flatten=False, fix=False, y_format=None,
                split_ratio=1.0, load_idxs=None, sorted_data=False, random_dataset=0, augment=False, pixel_change=0, raw=False, mse=False, mse_multi=1):
     assert type(augment_prob) == int
 

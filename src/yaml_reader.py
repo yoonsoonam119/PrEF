@@ -1,13 +1,13 @@
 import torch
-from data_processor import get_loader, Loader_Dispensor
-from train_package import model as model_package
+from src import get_loader
+import models as model_package
 from functools import partial
-from train_package import loss
 import os
 import argparse
 import inspect
 import yaml
 import numpy as np
+from .utils import mkdir
 import copy
 import mup
 from datetime import datetime
@@ -39,9 +39,9 @@ class Saver():
             cur_epoch = info['epochs']
             run_idx = info['run_idx']
             if name is None:
-                outfilename = self.save_path + f"/data/{self.num}_{cur_epoch}_{run_idx}.data"
+                outfilename = os.path.join(self.save_path, f"{self.num}_{cur_epoch}_{run_idx}.data")
             else:
-                outfilename = self.save_path + f"/data/{name}.data"
+                outfilename = os.path.join(self.save_path, f"{name}.data")
         torch.save(dump_dict, outfilename)
         model.to(device)
 
@@ -101,7 +101,9 @@ class YamlReader():
             self.tl_kwargs['scheduler'] = partial(getattr(torch.optim.lr_scheduler, scheduler_name),
                                                   **self.tl_kwargs['scheduler'][scheduler_name])
         '''
-        save_path = self.output_path if save_path is None else save_path
+        yaml_name = os.path.split(yaml_path)[1][:-5]
+        save_path = os.path.join(self.output_path, 'data', yaml_name) if save_path is None else save_path
+        mkdir(save_path)
         self.saver = Saver(save_path, self.nws, self.ops, self.trs, self.tes, self.tls)
 
     def update_model_param(self, dictionary):
@@ -159,26 +161,6 @@ class YamlReader():
         self.test_loader = get_loader(**test_args)
         self.tes['load_idxs'] = [int(x) for x in self.test_loader.dataset.saved_indices]
         return self.train_loader, self.test_loader
-
-    def get_loader_dispensor(self):
-        train_dispensor = Loader_Dispensor(**self.d['train_dataset'])
-        return train_dispensor
-
-    def get_fim_loader(self, data_cnt=1000, train=True, batch_size=1):
-        if self.d.get('fim_dataset') is not None:
-            return get_loader(**self.d['fim_dataset'])
-
-        # get loader must be called beforehand if not loading from known object
-        assert self.trs is not None or self.tes is not None
-
-        self.fis = {'train': train, 'data_cnt': data_cnt, 'batch_size': batch_size, 'shuffle': False}
-        if train:
-            self.fis['load_idxs'] = [int(x) for x in np.random.choice(self.trs['load_idxs'], data_cnt, replace=False)]
-            self.fis = {**self.d['train_dataset'], **self.fis}
-        else:
-            self.fis['load_idxs'] = [int(x) for x in np.random.choice(self.tes['load_idxs'], data_cnt, replace=False)]
-            self.fis = {**self.d['test_dataset'], **self.fis}
-        return get_loader(**self.fis)
 
     def dump(self, dump_path=None):
         dump_dict = {'network': self.nws,
