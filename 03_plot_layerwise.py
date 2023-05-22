@@ -147,7 +147,7 @@ def plot_all(tps, sps, eigs, filenames, class_cnt=None, max_lim=None, log=False)
     leg=fig.legend(new_handles, labels, loc='lower right', ncol=len(names)+1, frameon=True,
                    columnspacing=1, handlelength=1, bbox_to_anchor=(0.05, 0.85, 0.55, 0.3))
 
-    fig.savefig(f'plot/layerwise_compare_{filenames[0]}',dpi=300, bbox_inches='tight')
+    fig.savefig(f'plot/layerwise_{filenames[0]}',dpi=300, bbox_inches='tight')
     plt.close(fig)
 
 def just_eig(ax, eigs, max_lim, class_cnt, log, lim=False):

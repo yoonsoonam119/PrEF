@@ -198,113 +198,6 @@ def repeats(repeat):
     else:
         return repeat - 1
 
-def plot_tps(titles, names, dicts):
-    fig, axs = plt.subplots(1, len(titles), figsize=(10,2),gridspec_kw={'top':0.85})
-    for i, (ax, title, d) in enumerate(zip(axs, titles, dicts)):
-        for name in names:
-            x = name2plt[name].plot(ax, d[name])
-        ax.set_title(title)
-        box = ax.get_position()
-        ax.set_position([box.x0, box.y0,
-                         box.width, box.height*0.85])
-        ax.set_xticks(list(np.arange(0,len(x),len(x)//4))+[len(x)])
-        ax.set_yticks([0, 0.25, 0.5, 0.75, 1])
-        ax.set_ylim(0,1)
-        #ax.set_yscale('log')
-        #ax.minorticks_off()
-        ax.set_xlabel('$k$')
-        if i != 0:
-            ax.set_yticklabels([])
-        else:
-            ax.set_ylabel(r'$ || P_k f^* ||_2^2/ || f^* ||_2^2$')
-    handles, labels = axs[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc='upper center', ncol=len(names), frameon=False)
-    fig.savefig('plot/true_projections',dpi=300, bbox_inches='tight')
-    plt.close(fig)
-
-def plot_sps(titles, names, dicts, norm_dicts):
-    fig, axs = plt.subplots(1, len(titles), figsize=(10,2),gridspec_kw={'top':0.85}, constrained_layout=False)
-    plt.subplots_adjust(wspace=0.4)
-    for i, (ax, title, d, norm_d) in enumerate(zip(axs, titles, dicts, norm_dicts)):
-        max_norm = 0
-        for name in names:
-            max_norm = min(max(max_norm, norm_d[name]),5)
-            x = name2plt[name].plot(ax, d[name], norm=norm_d[name])
-        ax.set_title(title)
-        box = ax.get_position()
-        ax.set_position([box.x0, box.y0,
-                         box.width, box.height*0.85])
-        ax.set_xticks(list(np.arange(0,len(x),len(x)//4))+[len(x)])
-        ax.set_yticks(np.linspace(0,round(max_norm),5))
-        #ax.set_yscale('log')
-        #ax.minorticks_off()
-        ax.set_xlabel('$k$')
-        ax.set_ylabel(r'$|| P_k \hat f ||_2^2$')
-
-    handles, labels = axs[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc='upper center', ncol=len(names), frameon=False)
-    fig.savefig('plot/self_projections',dpi=300, bbox_inches='tight')
-    plt.close(fig)
-
-def plot_sps_normalized(titles, names, dicts):
-    fig, axs = plt.subplots(1, len(titles), figsize=(10,2),gridspec_kw={'top':0.85})
-    for i, (ax, title, d) in enumerate(zip(axs, titles, dicts)):
-        for name in names:
-            x = name2plt[name].plot(ax, d[name])
-        ax.set_title(title)
-        box = ax.get_position()
-        ax.set_position([box.x0, box.y0,
-                         box.width, box.height*0.85])
-        ax.set_xticks(list(np.arange(0,len(x),len(x)//4))+[len(x)])
-        ax.set_yticks([0, 0.25, 0.5, 0.75, 1])
-        ax.set_ylim(0,1)
-        #ax.set_yscale('log')
-        #ax.minorticks_off()
-        ax.set_xlabel('$k$')
-        if i != 0:
-            ax.set_yticklabels([])
-        else:
-            ax.set_ylabel(r'$ || P_k \hat f ||_2^2/ || \hat f ||_2^2$')
-    handles, labels = axs[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc='upper center', ncol=len(names), frameon=False)
-    fig.savefig('plot/self_projections_normalized',dpi=300, bbox_inches='tight')
-    plt.close(fig)
-
-def plot_eigs(titles, names, dicts):
-    fig, axs = plt.subplots(1, len(titles), figsize=(10,2),gridspec_kw={'top':0.85})
-    plt.subplots_adjust(wspace=0.3)
-    for i, (ax, title, d) in enumerate(zip(axs, titles, dicts)):
-        for name in names:
-            x = name2plt[name].plot(ax, d[name], cumulative=False)
-        ax.set_title(title)
-        box = ax.get_position()
-        ax.set_position([box.x0, box.y0,
-                         box.width, box.height*0.85])
-        ax.set_xticks(list(np.arange(0,len(x),len(x)//4))+[len(x)])
-        ax.set_yscale('log')
-        ax.minorticks_off()
-        ax.set_ylabel(r'$\rho_k/\rho_0$')
-        #ax.set_ylim(1e-8,1e5)
-    handles, labels = axs[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc='upper center', ncol=len(names), frameon=False)
-    fig.savefig('plot/eigenvalues',dpi=300, bbox_inches='tight')
-    plt.close(fig)
-
-def plot_table(data, rows, cols, title):
-    plt.close()
-    fig, ax = plt.subplots()
-
-    # hide axes
-    fig.patch.set_visible(False)
-    ax.axis('off')
-    ax.axis('tight')
-
-    ax.table(data, rowLabels=rows, colLabels=cols)
-
-    fig.tight_layout()
-    fig.savefig(f'plot/table_{title}', bbox_inches='tight')
-    plt.close(fig)
-
 def plot_all(tps, sps, eigs, class_cnt=None, max_lim=None, tick=5, norm=False, eig_min=1e3, eig_max=1e8, alp=True, base_num=0):
     fig, axs = plt.subplots(1, 3, figsize=(10,2),gridspec_kw={'top':0.95, 'bottom': 0.15})
     plt.subplots_adjust(wspace=0.4)
@@ -325,7 +218,7 @@ def plot_all(tps, sps, eigs, class_cnt=None, max_lim=None, tick=5, norm=False, e
     if class_cnt is not None:
         ax.axvline(class_cnt, linestyle='dotted', color='black')
     ax.set_xlabel('$k$')
-    ax.set_ylabel(r'$ || P_k f^* ||_2^2/ || f^* ||_2^2$')
+    ax.set_ylabel(r'$\mathrm{TEA}(f^*,k)$')
 
     #self projections
     ax =axs[1]
@@ -344,7 +237,7 @@ def plot_all(tps, sps, eigs, class_cnt=None, max_lim=None, tick=5, norm=False, e
     if class_cnt is not None:
         ax.axvline(class_cnt, linestyle='dotted', color='black')
     ax.set_xlabel('$k$')
-    ax.set_ylabel(r'$ || P_k \hat f ||_2^2/ || \hat f ||_2^2$')
+    ax.set_ylabel(r'$\mathrm{TEA}(\hat{f}$  $,k)$')
 
     #eig
     ax =axs[2]
