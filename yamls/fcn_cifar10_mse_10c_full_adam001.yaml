@@ -1,0 +1,42 @@
+network:
+    FCN:
+        start: 3072
+        middle: 512
+        depth: 4
+        num_classes: 10
+        alpha: 1
+        nonlin: 'ReLU'
+        kaiming_init: True
+
+optimizer:
+    Adam:
+        lr: 0.001
+
+train_dataset:
+    datatype: 'Cifar10'
+    data_cnt: -1
+    batch_size: 128
+    train: True
+    rand_cnt: 0
+    shuffle: True
+    flatten: True
+    mse: True
+    mse_multi: 3
+
+test_dataset:
+  datatype: 'Cifar10'
+  data_cnt: -1
+  batch_size: 100
+  train: False
+  rand_cnt: 0
+  shuffle: False
+  flatten: True
+  mse: True
+  mse_multi: 3
+
+train_loop:
+  epochs: 400
+  criterion:
+    MSELoss: {reduction: 'mean'}
+  m:
+    Identity: {}
