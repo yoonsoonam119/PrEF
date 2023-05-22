@@ -1,17 +1,18 @@
 📋 A template README.md for code accompanying a Machine Learning paper
 
-PrEF: Defining and Visualising Feature Learning in Deep Neural Networks by Diagonalizing the Forward Feature Map
+# PrEF: Defining and Visualising Feature Learning in Deep Neural Networks by Diagonalizing the Forward Feature Map
 This repository is the official implementation of PrEF: Defining and Visualising Feature Learning in Deep Neural Networks by Diagonalizing the Forward Feature Map.
-The repository need many more pulls and clean ups before it can be used.
 
 
-Requirements
+# Requirements
 You need Pytorch and Numpy
 
-Overview:
+# Overview:
 Yamlfiles in ./yamls contain possible configurations(e.g. model, data, optimizer, lr) and ./models contain models. 
 If you wish to add a different model or configuration, see README.md in both dirs.
 
+# Run
+## Figure 2
 Use the following commands to reproduce Figure 2 in the main text.
 
 1) To train a model with a particular set up, use -y option and yamlfile 
@@ -26,9 +27,10 @@ Use the following commands to reproduce Figure 2 in the main text.
    
         python 03_plot_last_by_epoch.py -y yamls/wideresnet_cifar10_mse_10c_full_bestsgd
 
-the result will be in the ./plots dir with the name of the yamlfile. The process can be applied to any set up in ./yamls
+![image](https://github.com/yoonsoonam119/PrEF/assets/72937398/63934085-5a32-4701-8aae-5716e660244b)
+The result will be in the ./plots dir with the name of the yamlfile. The process can be applied to any set up in ./yamls
 
-
+## Figure 4
 To reproduce Figure 4, and observe the layerwise alignment, use following commands
 
 1) Again, train the particular set up. This process can be ignored if you've already trained a model and "trained.data" exists in corresponding dir in ./data
@@ -46,6 +48,8 @@ To reproduce Figure 4, and observe the layerwise alignment, use following comman
 
         python 03_plot_layerwise.py -y yamls/wideresnet_cifar10_mse_10c_full_bestsgd 
 
+![image](https://github.com/yoonsoonam119/PrEF/assets/72937398/24b7ab9e-25da-40c0-bfa5-0066c9b8c95b)
+The result will be in the ./plots dir with the name of the yamlfile. The process can be applied to any set up in ./yamls
 
 📋 Optional: include a graphic explaining your approach/main result, bibtex entry, link to demos, blog posts and tutorials
 .
