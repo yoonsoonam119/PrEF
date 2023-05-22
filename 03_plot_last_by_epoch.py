@@ -242,29 +242,20 @@ def plot_all(tps, sps, eigs, class_cnt=None, max_lim=None, tick=5, norm=False, e
     #eig
     ax =axs[2]
     for name, v in eigs.items():
-        if norm:
-            x = name2plt[name].plot(ax, v/v[0], cumulative=False, xlim=max_lim)
-        else:
-            x = name2plt[name].plot(ax, v, cumulative=False, xlim=max_lim)
+        x = name2plt[name].plot(ax, v/v[0], cumulative=False, xlim=max_lim)
     ax.set_title(latex_transform('Eigenvalue',2 +base_num, alp=alp), y=-0.5)
     box = ax.get_position()
     ax.set_position([box.x0, box.y0,
                      box.width, box.height*0.85])
     ax.set_xlabel('$k$')
     ax.set_xlim(0, max_lim)
-    if norm:
-        ax.set_ylim(1e-6,1e0)
-    else:
-        ax.set_ylim(eig_min, eig_max)
+    ax.set_ylim(1e-6,1e0)
     ax.set_xticks(list(np.arange(0, max_lim, max_lim // tick)) + [max_lim])
     ax.set_yscale('log')
     ax.minorticks_off()
     if class_cnt is not None:
         ax.axvline(class_cnt, linestyle='dotted', color='black')
-    if norm:
-        ax.set_ylabel(r'$\rho_k/\rho_1$')
-    else:
-        ax.set_ylabel(r'$\rho_k$')
+    ax.set_ylabel(r'$\rho_k/\rho_1$')
 
     handles, labels = axs[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc='upper center', ncol=len(names), frameon=False)
