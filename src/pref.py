@@ -73,7 +73,7 @@ class PrEF():
             self.ys.append(yt.transform(y))
 
         self.ys = np.concatenate(self.ys, axis=0)
-        self.phi = np.concatenate(np.array(self.phi),axis=0)
+        self.phi = np.concatenate(self.phi)
 
         if n is not None:
             self.ys = self.ys[:n]
