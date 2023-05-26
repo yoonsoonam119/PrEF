@@ -247,7 +247,7 @@ def mseize_dataset(dataset, average=True, multiplier=1):
     for idx in range(dataset.__len__()):
         x, y  = dataset.__getitem__(idx)
         #xs.append(x)
-        if isinstance(y, (np.int, int)):
+        if isinstance(y, int):
             y = torch.LongTensor([y])
         num_classes = max(num_classes, y)
         ys.append(y.reshape(1))
