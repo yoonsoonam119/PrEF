@@ -9,7 +9,6 @@ import yaml
 import numpy as np
 from .utils import mkdir
 import copy
-import mup
 from datetime import datetime
 
 def replace_args(part, new_kwargs):
@@ -88,8 +87,6 @@ class YamlReader():
 
         optimizer_name = list(self.d['optimizer'])[0]
         opt_attr = getattr(torch.optim, optimizer_name, None)
-        if opt_attr is None:
-            opt_attr = getattr(mup, optimizer_name)
 
         self.optim = partial(opt_attr, **self.d['optimizer'][optimizer_name])
         self.ops = {optimizer_name: self.d['optimizer'][optimizer_name]}
