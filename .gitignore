@@ -1,0 +1,8 @@
+examples/dataset/*
+examples/data/*
+plot/*
+
+!examples/dataset/README.md
+!examples/data/README.md
+!plot/README.md
+!models/README.md
