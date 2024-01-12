@@ -6,7 +6,7 @@ import torch.func as func
 import yaml
 from abc import ABC
 from abc import abstractmethod
-from src.utils import Info, get_y_form, y_transform, normalize, get_cka, init_batch_norm, load_from_npy, clear_files
+from src.utils import Info, get_y_form, y_transform, normalize, get_cka, init_batch_norm, load_from_npy, clear_files, mkdir
 
 def fill_mult_arr(arr, to_add):
     if arr == []:
@@ -406,7 +406,7 @@ def tea(eig_funcs, dnn_outs, ys, num_classes, zero_mean=True, qr=True):
     return true_inners, dnn_inners, dnn_norm
 
 def get_pref(model, train_loader, test_loader, module_name, dump_path=None, device=None,
-              direction='Forward_Features', memory=None, extra_modules=[], warmup=True):
+              direction='Forward_Features', memory=None, extra_modules=[], warmup=False):
     if device is None:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to('cpu')
@@ -506,7 +506,7 @@ def dump_pref_from_feature_dump(dump_path, module_names=None, v_cnt=None, smart_
     with open(f"{dump_path}/info.yaml", 'w') as f:
         yaml.dump(info.get(), f, default_flow_style=False)
 
-def dump_ouns(model, train_loader, test_loader, dump_path=os.getcwd(), device=None, module_names=None, direction='Forward_Features', memory=None, extra_modules=[], load_features=False, warmup=True):
+def dump_ouns(model, train_loader, test_loader, dump_path=os.getcwd(), device=None, module_names=None, direction='Forward_Features', memory=None, extra_modules=[], load_features=False, warmup=False):
     if device is None:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to('cpu')
@@ -545,6 +545,7 @@ def dump_ouns(model, train_loader, test_loader, dump_path=os.getcwd(), device=No
     return names, dump_names, cnts
 
 def dump_feature_matrix(model, train_loader, test_loader, module_names=None, dump_path=os.getcwd(), device=None, direction='Forward_Features', memory=None, extra_modules=[], warmup=True):
+    mkdir(dump_path)
     if device is None:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to('cpu')
@@ -600,7 +601,7 @@ def dump_feature_matrix(model, train_loader, test_loader, module_names=None, dum
 
 class Forward_Kernel():
     def __init__(self, model, train_loader, dump_path=os.getcwd(), device=None, module_names=None, memory=None, extra_modules=[],
-                 load_features=False, warmup=True):
+                 load_features=False, warmup=False):
         if device is None:
             self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         else:
@@ -676,7 +677,7 @@ class Forward_Kernel():
         return iter([torch.randn(1).to(self.device)])
 
 class NTK():
-    def __init__(self, model, train_loader, dump_path=os.getcwd(), device=None, module_names=None, memory=None, extra_modules=[], warmup=True):
+    def __init__(self, model, train_loader, dump_path=os.getcwd(), device=None, module_names=None, memory=None, extra_modules=[], warmup=False):
         if device is None:
             self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         else:

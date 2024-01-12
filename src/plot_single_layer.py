@@ -39,7 +39,7 @@ def trunc(values, decs=3):
     return np.trunc(values*10**decs)/(10**decs)
 
 def plot_subplot(ax, file_path_dict, projections, class_cnts, alp, xlabel, ylabel, title,
-                 max_features, max_class_cnt, ticks, yticks, ylims, eig=False):
+                 max_features, max_class_cnt, ticks, yticks, ylims, xlim=None, log=False, eig=False):
     for i, (name, projection) in enumerate(zip(file_path_dict.keys(), projections)):
         if not eig:
             ax.plot(np.arange(len(projection))+1, cumul(projection), color = f'C{i}')
@@ -49,23 +49,17 @@ def plot_subplot(ax, file_path_dict, projections, class_cnts, alp, xlabel, ylabe
     box = ax.get_position()
     ax.set_position([box.x0, box.y0,
                      box.width, box.height * 0.85])
-    if ticks == 'log' or eig:
+    if log == 'log' or eig:
         ax.set_xscale('log')
         max_lim = int(np.log10(max_features)) + 1
         ax.set_xticks(np.logspace(0,max_lim, max_lim+1))
         ax.set_xlim(1, np.power(10, float(max_lim)))
-    elif ticks == 'full':
+    elif xlim is None:
         ax.set_xticks([0, max_features//2, max_features, 4*max_features//2 , 2*max_features])
         ax.set_xlim(0, max_features)
-    elif ticks == 'zoom':
-        ax.set_xticks([0, max_class_cnt//2, max_class_cnt, 3*max_class_cnt//2 , 2*max_class_cnt])
-        ax.set_xlim(0, 2*max_class_cnt)
-    elif isinstance(ticks, int):
-        ax.set_xticks([0, ticks//4, ticks//2, 3*ticks//4 , ticks])
-        ax.set_xlim(0, ticks)
     else:
-        ax.set_xticks([max_class_cnt//2, max_class_cnt, max_class_cnt + max_class_cnt//2])
-        ax.set_xlim(max_class_cnt//2, max_class_cnt + max_class_cnt//2)
+        ax.set_xticks([0, xlim//4, xlim//2, 3*xlim//4 , xlim])
+        ax.set_xlim(0, xlim)
 
     if eig:
         ax.set_yscale('log')
@@ -77,13 +71,13 @@ def plot_subplot(ax, file_path_dict, projections, class_cnts, alp, xlabel, ylabe
         ax.set_ylim(*ylims)
 
     for i, class_cnt in enumerate(class_cnts):
-        ax.axvline(class_cnt, linestyle='dotted', color=f'C{i}')
+        ax.axvline(class_cnt, linestyle='dotted', color='black')
 
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
 
 
-def plot_all(plot_path, module_name, name_path_dict, tps, sps, eigs, accs, ckas, class_cnts, alp=True,
+def plot_all(plot_path, module_name, name_path_dict, tps, sps, eigs, accs, ckas, class_cnts, xlim=None, log=False, alp=True,
              aylims=[0.0, 1.05], bylims=[0.0, 1.05], ayticks=[0.0, 0.25, 0.5, 0.75, 1.0], byticks=[0.0, 0.25, 0.5, 0.75, 1.0], ticks='full'):
     fig, axs = plt.subplots(1, 3, figsize=(10,2),gridspec_kw={'top':0.95, 'bottom': 0.15})
     plt.subplots_adjust(wspace=0.4)
@@ -92,19 +86,19 @@ def plot_all(plot_path, module_name, name_path_dict, tps, sps, eigs, accs, ckas,
 
     #target projections
     plot_subplot(axs[0], name_path_dict, tps, class_cnts, alp, '$k$', r'$\Pi^*(k)$', 'Target Projection',
-                     max_features, max_class_cnt, ticks, ayticks, aylims, False)
+                     max_features, max_class_cnt, ticks, ayticks, aylims, xlim, log, False)
 
     #self projections
     plot_subplot(axs[1], name_path_dict, sps, class_cnts, alp, '$k$', r'$\hat{\Pi}(k)$', 'Self Projection',
-                 max_features, max_class_cnt, ticks, byticks, bylims, False)
+                 max_features, max_class_cnt, ticks, byticks, bylims, xlim, log, False)
 
     #eig
     plot_subplot(axs[2], name_path_dict, eigs, class_cnts, alp, '$k$', r'$\rho_k/\rho_1$', 'Eigenvalue',
-                 max_features, max_class_cnt, ticks, ayticks, aylims, True)
+                 max_features, max_class_cnt, ticks, ayticks, aylims, xlim, log, True)
 
     handles, labels = axs[0].get_legend_handles_labels()
     ps = [axs[2].plot([0], [0], color=f'C{i}', linestyle='solid')[0] for i, tit in enumerate(name_path_dict.keys())]
-    legend1 = plt.legend(ps, [f'{title} ({str(acc*100)[:4]}%), [{exp_format(cka)}]' for title, acc, cka in zip(name_path_dict.keys() , accs, ckas)],
+    legend1 = plt.legend(ps, [f'{title} ({str(acc*100)[:4]}%), [{exp_format(1-cka)}]' for title, acc, cka in zip(name_path_dict.keys() , accs, ckas)],
                          ncol=len(name_path_dict), loc='lower center', columnspacing=1, handlelength=1, bbox_to_anchor=(-2.0, 1.03, 2.0, 0.3))
     fig.add_artist(legend1)
 
@@ -136,13 +130,13 @@ def plot_from_model(model, train_loader, test_loader, module_names='fc', warmup=
 def plot_from_feature_dump(model, train_loader, test_loader, module_names='fc', warmup=False):
     eigs, tps, sps, name, _, info = get_pref(model, train_loader, test_loader, module_names=module_names, load_features=False, warmup=warmup)
 
-def plot_from_alignment_dump(name_path_dict, module_name, plot_path=os.getcwd()):
+def plot_from_alignment_dump(name_path_dict, module_name, plot_path=os.getcwd(), xlim=None, log=False):
     assert isinstance(name_path_dict, dict), 'dump_dirs must be path or list of paths'
     assert isinstance(module_name, str), 'only one module_name is supported - (must be a string)'
 
     name_path_dict = OrderedDict(name_path_dict)
     tps, sps, eigs, accs, ckas, class_cnts = read_dumps(name_path_dict, module_name)
-    plot_all(plot_path, module_name, name_path_dict, tps, sps, eigs, accs, ckas, class_cnts)
+    plot_all(plot_path, module_name, name_path_dict, tps, sps, eigs, accs, ckas, class_cnts, xlim, log)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
