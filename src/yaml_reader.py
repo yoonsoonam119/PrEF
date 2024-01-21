@@ -60,7 +60,9 @@ def my_construct_mapping(self, node, deep=False):
     return {(str(key) if isinstance(key, int) else key): data[key] for key in data}
 
 class YamlReader():
-    def __init__(self, output_path, yaml_path=None, save_path=None):
+    def __init__(self, args, save_path=None):
+        output_path = args.output
+        yaml_path = args.yamlpath
         self.yaml_path = yaml_path if yaml_path is not None else f'{output_path}/my.yaml'
         self.output_path = output_path
         print(yaml_path)
@@ -100,7 +102,7 @@ class YamlReader():
         '''
         yaml_name = os.path.split(yaml_path)[1][:-5]
         save_path = os.path.join(self.output_path, 'data', yaml_name) if save_path is None else save_path
-        mkdir(save_path)
+        mkdir(args)
         self.saver = Saver(save_path, self.nws, self.ops, self.trs, self.tes, self.tls)
 
     def update_model_param(self, dictionary):

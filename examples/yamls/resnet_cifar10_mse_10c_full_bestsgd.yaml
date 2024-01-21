@@ -1,5 +1,5 @@
 network:
-    resnet18:
+    ResNet18:
         num_classes: 10
         pretrained: False
 

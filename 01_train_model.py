@@ -10,14 +10,14 @@ print(device)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument("-o", "--output", help="outputpath", type=str, default=os.getcwd())
+    parser.add_argument("-o", "--output", help="outputpath", type=str, default=os.path.join(os.getcwd(),'examples'))
     parser.add_argument("-y", "--yamlpath", help="yamlfile", type=str, required=True)
     parser.add_argument("-l", "--loadpath", help="loadfile", type=str, default=None)
     args = parser.parse_args()
 
     epoch_list = [1,5,10,30,100,200,800]
 
-    yamlreader = YamlReader(args.output, args.yamlpath)
+    yamlreader = YamlReader(args)
     print(args.yamlpath)
     saver = yamlreader.get_saver(0)
 

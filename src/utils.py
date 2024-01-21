@@ -59,11 +59,14 @@ class Info():
             d['train_loss'] = float(self.train_loss / self.train_cnt)
         return d
 
-def mkdir(path):
+def mkdir(args):
+    yaml_name = os.path.split(args.yamlpath)[-1][:-5]
+    path = os.path.join(args.output, 'data/', yaml_name)
     try:
         os.mkdir(path)
     except FileExistsError:
         pass
+    return yaml_name, path
 
 def dump(yamlfile, path):
     dir_name = yamlfile[:-5]
