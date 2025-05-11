@@ -1,6 +1,6 @@
 
-# PrEF: Defining and Visualising Feature Learning in Deep Neural Networks by Diagonalizing the Forward Feature Map
-This repository is the official implementation of PrEF: Defining and Visualising Feature Learning in Deep Neural Networks by Diagonalizing the Forward Feature Map.
+# Disentangling Rich Dynamics from Feature Learning: A Framework for Independent Measurements
+This repository is the official implementation of Disentangling Rich Dynamics from Feature Learning: A Framework for Independent Measurements.
 
 
 # Requirements
