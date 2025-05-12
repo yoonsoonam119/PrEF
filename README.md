@@ -26,7 +26,7 @@ Use the following commands to reproduce Figure 2 in the main text.
    
         python 03_plot_last_by_epoch.py -y yamls/wideresnet_cifar10_mse_10c_full_bestsgd
 
-![image](https://github.com/yoonsoonam119/PrEF/assets/72937398/63934085-5a32-4701-8aae-5716e660244b)
+
 The result will be in the ./plots dir with the name of the yamlfile. The process can be applied to any set up in ./yamls
 
 ## Figure 4
@@ -47,5 +47,5 @@ To reproduce Figure 4, and observe the layerwise alignment, use following comman
 
         python 03_plot_layerwise.py -y yamls/wideresnet_cifar10_mse_10c_full_bestsgd 
 
-![image](https://github.com/yoonsoonam119/PrEF/assets/72937398/24b7ab9e-25da-40c0-bfa5-0066c9b8c95b)
+
 The result will be in the ./plots dir with the name of the yamlfile. The process can be applied to any set up in ./yamls
