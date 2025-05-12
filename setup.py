@@ -4,10 +4,10 @@ with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
 
 setuptools.setup(
-    name="pref",
+    name="",
     version="1.0.0",
-    author="Yoonsoo Nam",
-    author_email="yoonsoo.nam@gmail.com",
+    author="",
+    author_email="",
     description="Feature visualization via eigenfunction projection",
     long_description=long_description,
     long_description_content_type="text/markdown",
