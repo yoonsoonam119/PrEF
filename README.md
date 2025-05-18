@@ -32,7 +32,8 @@ Use the following commands to reproduce Figure 2,3, and 6 in the main text.
         python train_and_dump.py --yaml examples/yamls/{yaml_name}.yaml
    Give different yaml dirs for the experiments: fig2a, fig2bc_1, fig2bc_2, fig2bc_3, fig3_1, fig3_2, fig3_3, fig6_1, fig6_2.
 
-2) To plot the results, use following command with yamlfile path 
+2) To plot the results, use following command with yamlfile path
+   
         python plot.py --fignum {fignum}
    Give the fignum (2bc, 3, 6) in fignum. This will create fig{fignum}.png in ./plot dir. You need to run all sub experiments (e.g. fig3_1, fig3_2, fig3_3 for fignum =3)
 
@@ -43,7 +44,8 @@ Use the following commands to reproduce Figure 4 in the main text.
 
         python train_and_dump_fig4_7.py --yaml exmaples/yaml/fig4.yaml 
 
-2) To plot the results, use following command with yamlfile path 
+2) To plot the results, use following command with yamlfile path
+   
         python plot_fig4.py
         This will create fig4.png in ./plot dir.
    
@@ -55,7 +57,8 @@ Use the following commands to reproduce Figure 4 in the main text.
         python train_and_dump_fig5.py --yaml exmaples/yaml/fig5_{1,2}.yaml 
 Run both fig5_1 (augmentation) and fig5_2 (no augmentation)
 
-2) To plot the results, use following command with yamlfile path 
+2) To plot the results, use following command with yamlfile path
+   
         python plot_fig5.py
         This will create fig5.png in ./plot dir.
    
@@ -66,6 +69,7 @@ Use the following commands to reproduce Figure 4 in the main text.
 
         python train_and_dump_fig4_7.py --yaml exmaples/yaml/fig7.yaml 
 
-2) To plot the results, use following command with yamlfile path 
+2) To plot the results, use following command with yamlfile path
+   
         python plot_fig7.py
         This will create fig7.png in ./plot dir.
