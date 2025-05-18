@@ -20,6 +20,10 @@ class Y_Transformer():
             print(ys)
             assert 0
 
+        #handle mod p task
+        if self.num_classes == 99:
+            self.num_classes = 97
+
     def transform(self, y):
         if self.type == 'one_hot':
             return F.one_hot(y, num_classes=self.num_classes).float().detach().numpy()
@@ -28,11 +32,17 @@ class Y_Transformer():
             if len(y.shape) == 1:
                 return np.expand_dims(y, 1)
             elif len(y.shape) == 2:
-                return y
+                if self.num_classes == 97 and y.shape[-1] == 99:
+                    return y[:,:-2]
+                else:
+                    return y
             else:
                 assert 0
         else:
             assert 0
+
+
+
 class PrEF_Dump():
     def __init__(self, model, data, save_path, save_name, layer_idx=-1):
         model.eval()

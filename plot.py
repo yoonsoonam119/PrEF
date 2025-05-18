@@ -474,8 +474,8 @@ if __name__ == '__main__':
              ],
         '2bc':
             ['fig2bc',
-             ['fig2bc_1', 'fig2bc_3'],
-             ['full backprop', 'last layer only'],
+             ['fig2bc_1','fig2bc_2' 'fig2bc_3'],
+             [r'$\alpha=2\cdot10^{-1}$', r'$\alpha=2\cdot10^{0}$', r'$\alpha=2\cdot10^{1}$'],
              ['trained_last'],
              ['trained_last_dnn'],
              ['', '0', '1'],

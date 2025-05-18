@@ -32,7 +32,7 @@ test_dataset:
   mse_multi: 3
 
 train_loop:
-  epochs: 1
+  epochs: 200
   criterion:
     MSELoss: {reduction: mean}
   m:

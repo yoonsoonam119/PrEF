@@ -77,6 +77,9 @@ class Decoder(nn.Module):
     def get_layer(self, layer_idx=-1):
         return self.head
 
+    def get_layer_cnt(self):
+        return 2
+
     def until_layer(self, x, layer_idx=-1):
         x = x.T
         h = self.token_embeddings(x)

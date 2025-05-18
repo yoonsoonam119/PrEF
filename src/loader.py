@@ -274,12 +274,13 @@ def mseize_dataset(dataset, average=True, multiplier=1):
         num_classes = max(num_classes, y)
         ys.append(y.reshape(1))
 
+    num_classes = num_classes.item() + 1
     # handle mod_p task
     if num_classes == 97:
         num_classes = 99
 
     #new_data = torch.stack(xs)
-    new_targets = torch.nn.functional.one_hot(torch.cat(ys), num_classes = num_classes.item()+1).float()
+    new_targets = torch.nn.functional.one_hot(torch.cat(ys), num_classes = num_classes).float()
     if average:
         new_targets -= torch.mean(new_targets, dim=1).unsqueeze(1)
         new_targets *= multiplier

@@ -67,7 +67,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument("-o", "--output", help="outputpath", type=str, default=os.path.join(os.getcwd(),'examples'))
     #parser.add_argument("-y", "--yamlpath", help="yamlfile", type=str, default='examples/fig2bc_1.yaml', required=True)
-    parser.add_argument("-y", "--yamlpath", help="yamlfile", type=str, default='examples/yamls/fig3_3.yaml')
+    parser.add_argument("-y", "--yamlpath", help="yamlfile", type=str, default='examples/yamls/fig2bc_1.yaml')
     parser.add_argument("-l", "--loadpath", help="loadfile", type=str, default=None)
     parser.add_argument("-r", "--repeats", help="loadfile", type=int, default=3)
     args = parser.parse_args()

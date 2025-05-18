@@ -527,7 +527,7 @@ def read_tps(titles, names, repeats, do_plot=True, xlim=512):
         for name in names:
             d[name] = []
             for repeat_name in repeats:
-                d[name].append(np.load(f'{args.output}/data/{repeat_name}{title}/{name}_tp.npy'))
+                d[name].append(np.load(f'{args.output}/examples/data/{repeat_name}{title}/{name}_tp.npy'))
             for i, arr in enumerate(d[name]):
                 if len(arr) < xlim:
                     d[name][i] = np.concatenate([arr, np.zeros(xlim-len(arr))])
