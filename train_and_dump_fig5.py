@@ -104,7 +104,7 @@ if __name__ == '__main__':
 
     fig_name = args.yamlpath.split('/')[-1][:-5]
     os.makedirs(f'{args.output}/data/{fig_name}', exist_ok=True)
-    np.save(f'{args.output}/data/fig5/data_cnts', data_cnts)
+    np.save(f'{args.output}/data/{fig_name}/data_cnts', data_cnts)
     accs_arr = []
     losses_arr = []
     d_lrs_arr = []
