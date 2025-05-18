@@ -1,0 +1,42 @@
+network:
+  FCN:
+    start: 784
+    middle: 512
+    depth: 4
+    num_classes: 10
+    alpha: 1
+    kaiming_init: True
+
+optimizer:
+    SGD:
+        lr: 0.0000001
+        momentum: 0.0
+        weight_decay: 1000
+
+train_dataset:
+    datatype: 'MNIST'
+    data_cnt: -1
+    batch_size: 128
+    train: True
+    augment: True
+    shuffle: True
+    flatten: True
+    mse: True
+    mse_multi: 3
+
+test_dataset:
+  datatype: 'MNIST'
+  data_cnt: -1
+  batch_size: 100
+  train: False
+  shuffle: False
+  flatten: True
+  mse: True
+  mse_multi: 3
+
+train_loop:
+  epochs: 200
+  criterion:
+    MSELoss: {reduction: mean}
+  m:
+    Identity: {}

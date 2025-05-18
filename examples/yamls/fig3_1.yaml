@@ -1,0 +1,43 @@
+network:
+    ResNet18:
+        num_classes: 10
+
+optimizer:
+  SGD:
+    lr: 0.05
+    momentum: 0.9
+    weight_decay: 0.001
+
+
+train_dataset:
+    datatype: 'Cifar10'
+    data_cnt: -1
+    batch_size: 128
+    train: True
+    rand_cnt: 0
+    shuffle: True
+    flatten: False
+    mse: True
+    mse_multi: 3
+
+test_dataset:
+  datatype: 'Cifar10'
+  data_cnt: -1
+  batch_size: 128
+  train: False
+  rand_cnt: 0
+  shuffle: False
+  flatten: False
+  mse: True
+  mse_multi: 3
+
+train_loop:
+  epochs: 1
+  criterion:
+    MSELoss: {reduction: mean}
+  m:
+    Identity: {}
+  scheduler:
+    StepLR:
+      step_size: 60
+      gamma: 0.2

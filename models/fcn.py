@@ -65,10 +65,11 @@ class BigSigmoid(nn.Module):
         return self.sig(self.beta*x)
 
 class FCN(nn.Module):
-    def __init__(self, start=500, middle=1000, depth=3, num_classes=2, alpha=1, fixed_alpha=None, beta=1, nonlin='ReLU', fixed_y=False, kaiming_init=False, skip=False):
+    def __init__(self, start=500, middle=1000, depth=3, num_classes=2, alpha=1, fixed_alpha=None, beta=1, nonlin='ReLU', fixed_y=False, kaiming_init=False, skip=False, frozen=False):
         super(FCN, self).__init__()
         self.skip = skip
         self.fixed_y = fixed_y
+        self.frozen = frozen
         self.confidence=1
         self.alpha = alpha
         self.seq = nn.Sequential(
@@ -89,7 +90,11 @@ class FCN(nn.Module):
             seq.nonlin = nn.Identity()
 
     def forward(self, x):
-        if self.skip:
+        if self.frozen:
+            with torch.no_grad():
+                x = self.seq[:-1](x)
+            x = self.seq[-1](x)
+        elif self.skip:
             init = x
             for i, layer in enumerate(self.seq):
                 if layer.args[0] == layer.args[1]:

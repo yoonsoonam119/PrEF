@@ -1,5 +1,5 @@
 network:
-    WideResNet18: {}
+    ResNet18: {}
 
 optimizer:
     SGD:

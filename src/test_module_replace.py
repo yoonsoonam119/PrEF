@@ -506,7 +506,7 @@ def dump_pref_from_feature_dump(dump_path, module_names=None, v_cnt=None, smart_
     with open(f"{dump_path}/info.yaml", 'w') as f:
         yaml.dump(info.get(), f, default_flow_style=False)
 
-def dump_ouns(model, train_loader, test_loader, dump_path=os.getcwd(), device=None, module_names=None, direction='Forward_Features', memory=None, extra_modules=[], load_features=False, warmup=False):
+def dump_ours(model, train_loader, test_loader, dump_path=os.getcwd(), device=None, module_names=None, direction='Forward_Features', memory=None, extra_modules=[], load_features=False, warmup=False):
     if device is None:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to('cpu')

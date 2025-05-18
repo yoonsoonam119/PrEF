@@ -1,0 +1,46 @@
+network:
+    FCN:
+        start: 784
+        middle: 1024
+        depth: 4
+        num_classes: 10
+        alpha: 1
+        nonlin: 'ReLU'
+        kaiming_init: False
+
+optimizer:
+    Adam:
+        lr: 0.001
+
+train_dataset:
+    datatype: 'MNIST'
+    data_cnt: 1000
+    batch_size: 128
+    train: True
+    rand_cnt: 0
+    shuffle: True
+    flatten: True
+    mse: True
+    mse_multi: 5
+
+test_dataset:
+  datatype: 'MNIST'
+  data_cnt: -1
+  batch_size: 100
+  train: False
+  rand_cnt: 0
+  shuffle: False
+  flatten: True
+  mse: True
+  mse_multi: 5
+
+train_loop:
+  epochs: 10
+  criterion:
+    MSELoss: {reduction: 'mean'}
+  m:
+    Identity: {}
+  scheduler:
+    StepLR:
+      step_size: 200
+      gamma: 0.2

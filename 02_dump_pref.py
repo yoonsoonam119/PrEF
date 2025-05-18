@@ -10,16 +10,6 @@ import yaml
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(device)
-name2symbol = {'init': r'$\mathcal{H}_{\theta(t_0)}$',
-               'trained': r'$\mathcal{H}_{\theta(T)}$',
-               'trained2': r'$2NTK_{\theta(T)}$',
-               'init_ntk': r'$\hat f_{NTK_{\theta(t_0)}}$',
-               'trained_ntk': r'$\hat f_{NTK_{\theta(T)}}$',
-               'trained2_ntk': r'$2\hat f_{NTK_{\theta(T)}}$',
-               'init_dnn': r'$\hat f_{DNN_{\theta(t_0)}}$',
-               'trained_dnn': r'$\hat f_{DNN_{\theta(T)}}$',
-               'trained_ratio': r'$ || \hat w_{DNN} / \hat w_{NTK} ||^2_2$',
-               }
 
 class Info():
     def __init__(self, filename):
@@ -28,6 +18,11 @@ class Info():
         self.acc = 0
         self.loss = 0
         self.norm = 0
+        self.d_lr = 0
+        self.s_init = 0
+        self.p_norm = 0
+        self.nc1 = 0
+        self.sigma_w = 0
 
     def add(self, out, y):
         self.acc += self._acc(out,y)

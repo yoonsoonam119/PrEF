@@ -86,7 +86,29 @@ def get_loader(datatype, data_cnt, batch_size, datapath='dataset', train=True, s
         if train:
             train_str ='train'
         dataset = datasets.ImageFolder(f'/mnt/extraspace/hert5217/imagenet/{train_str}', transform=transform)
+    elif datatype == 'mod_p':
+        p = 97
+        x = torch.arange(p)
+        y = torch.arange(1, p)
+        x, y = torch.cartesian_prod(x, y).T
 
+        eq = torch.ones_like(x) * 97
+        op = torch.ones_like(x) * 98
+        result = x * y % p
+        inputs = torch.stack([x, op, y, eq])
+
+        rng = np.random.default_rng(seed=42)
+        idxs = rng.permutation(np.arange(9312))
+        train_idxs = idxs[:4656]
+        test_idxs = idxs[4656:]
+        if train:
+            inputs = inputs[:, train_idxs].T
+            result = result[train_idxs]
+        else:
+            inputs = inputs[:, test_idxs].T
+            result = result[test_idxs]
+        dataset = TensorDataset(inputs)
+        dataset.targets = result
     else:
         assert False, 'Dataset not supported'
 
@@ -191,7 +213,7 @@ def randomize(dataset, rand_ratio=0, rand_cnt = 0):
     shuffled_idxs = copy.deepcopy(shuffle_idxs)
     np.random.shuffle(shuffled_idxs)
     targets[np.array(shuffled_idxs).astype('int')] = targets[np.array(shuffle_idxs).astype('int')]
-    dataset.targets = ttype(targets)
+    dataset.targets = torch.LongTensor(ttype(targets))
 
     '''
     for idx, label in enumerate(dataset.targets):
@@ -251,6 +273,10 @@ def mseize_dataset(dataset, average=True, multiplier=1):
             y = torch.LongTensor([y])
         num_classes = max(num_classes, y)
         ys.append(y.reshape(1))
+
+    # handle mod_p task
+    if num_classes == 97:
+        num_classes = 99
 
     #new_data = torch.stack(xs)
     new_targets = torch.nn.functional.one_hot(torch.cat(ys), num_classes = num_classes.item()+1).float()

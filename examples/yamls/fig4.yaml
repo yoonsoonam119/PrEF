@@ -1,0 +1,33 @@
+network:
+    Decoder:
+      num_tokens: 99
+
+optimizer:
+    Adam:
+        lr: 0.001
+        betas: [0.9, 0.98]
+
+train_dataset:
+    datatype: 'mod_p'
+    data_cnt: -1
+    batch_size: 512
+    train: True
+    shuffle: True
+    mse: True
+    flatten: False
+
+test_dataset:
+  datatype: 'mod_p'
+  data_cnt: -1
+  batch_size: 512
+  train: False
+  shuffle: True
+  mse: True
+  flatten: False
+
+train_loop:
+  epochs: 4000
+  criterion:
+    MSELoss: {}
+  m:
+    Identity: {}
