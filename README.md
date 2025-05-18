@@ -14,9 +14,9 @@ If you wish to add a different model or configuration, see README.md in both dir
 ## Figure 1
 Use the following commands to reproduce Figure 1 in the main text.
 
-1) To train a model and dump results (which will go to ./examples/data/fig1), 
+1) To train a model and dump results (which will go to ./examples/data/fig1_{1,2}), 
 
-        python train_and_dump_fig1.py --lazy true
+        python train_and_dump_fig1.py --lazy {true,false}
    give different bools for --lazy to run both lazy and rich models.
 
 3) To plot the results, use following command with yamlfile path 
