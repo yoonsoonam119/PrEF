@@ -1,6 +1,6 @@
 
-# Disentangling Rich Dynamics from Feature Learning: A Framework for Independent Measurements
-This repository is the official implementation of Disentangling Rich Dynamics from Feature Learning: A Framework for Independent Measurements.
+# Decoupling Dynamical Richness from Representation Learning: Towards Practical Measurement
+This repository is the official implementation of Decoupling Dynamical Richness from Representation Learning: Towards Practical Measurement.
 
 
 # Requirements
