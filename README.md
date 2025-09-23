@@ -55,7 +55,7 @@ Use the following commands to reproduce Figure 5 in the main text.
 
 1) To train a model and dump results (which will go to ./examples/data/fig5), 
 
-        python train_and_dump_fig5.py --yaml exmaples/yaml/fig5.yaml 
+        python train_and_dump_fig5_12.py --yaml exmaples/yaml/fig5.yaml 
 
 2) To plot the results, use following command with yamlfile path
    
