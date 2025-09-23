@@ -635,8 +635,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
 
     the_arr = [
-                ['fig4',
-                 ['fig4'],
+                ['fig12',
+                 ['fig12'],
                  200,
                  ['200_last', '3000_last'],
                  ['200_last_dnn', '3000_last_dnn'],

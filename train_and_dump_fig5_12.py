@@ -67,7 +67,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument("-o", "--output", help="outputpath", type=str, default=os.path.join(os.getcwd(),'examples'))
     #parser.add_argument("-y", "--yamlpath", help="yamlfile", type=str, default='examples/fig2bc_1.yaml', required=True)
-    parser.add_argument("-y", "--yamlpath", help="yamlfile", type=str, default='examples/yamls/fig4.yaml')
+    parser.add_argument("-y", "--yamlpath", help="yamlfile", type=str, default='examples/yamls/fig5.yaml')
     parser.add_argument("-l", "--loadpath", help="loadfile", type=str, default=None)
     parser.add_argument("-r", "--repeats", help="loadfile", type=int, default=3)
     args = parser.parse_args()
@@ -77,7 +77,7 @@ if __name__ == '__main__':
 
 
 
-    epoch_d = {'fig4': [0,200,3000], 'fig7': [0,1,5,30,400]}
+    epoch_d = {'fig12': [0,200,3000], 'fig5': [0,1,5,30,400]}
     figure_name = args.yamlpath.split('/')[-1][:-5]
     assert figure_name in epoch_d
     epoch_list = epoch_d[figure_name]
